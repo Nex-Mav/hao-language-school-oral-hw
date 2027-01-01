@@ -12,6 +12,7 @@ textarea{width:100%;min-height:90px}button{background:var(--red);color:#fff;curs
 footer{margin-top:32px;padding-top:12px;border-top:1px solid var(--grid);text-align:center}footer a{color:var(--red)}
 header{display:flex;align-items:center;flex-wrap:wrap;gap:16px;border-bottom:3px solid var(--red)}header h1{border:0;margin:0}.logo{width:170px;margin:0 0 8px}
 body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}footer{margin-top:auto}small{font:400 .85rem system-ui,sans-serif;color:#6b6b6b}.two{display:inline-block;font-size:1.25rem;line-height:1.3;vertical-align:middle}.two small{display:block}button .two small{color:#fff}.icon{width:40px;height:40px;color:var(--red)}#f label{display:block;margin:12px 0}#f select,#f input{width:100%;display:block}
+#msg{color:var(--red);font-weight:600}
 </style></head>
 <body>
 <header><svg class="logo" viewBox="0 0 1200 400" role="img" aria-label="Hao Language School 好语言学校">
@@ -1038,7 +1039,12 @@ async function api(a, body) {
   if (!r.ok) throw new Error(d.error);
   return d;
 }
-addEventListener('unhandledrejection', e => alert(e.reason.message));
+addEventListener('unhandledrejection', e => {
+  e.preventDefault();
+  let m = document.getElementById('msg');
+  if (!m) { m = document.createElement('p'); m.id = 'msg'; m.setAttribute('role', 'alert'); document.querySelector('header').after(m); }
+  m.textContent = e.reason.message;
+});
 if (location.pathname === '/') {
 const KEY = 'haoStudent';
 const saved = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
