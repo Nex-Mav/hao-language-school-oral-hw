@@ -69,7 +69,7 @@ const handler = async (req, res) => {
 
     if (a === 'logout') { res.setHeader('Set-Cookie', 's=; Max-Age=0; Path=/; HttpOnly; Secure'); return send({ ok: 1 }); }
     if (a === 'classes') return send(await sql`select * from classes order by level, timing`);
-    if (a === 'teacherLogin') return b.password === process.env.TEACHER_PASSWORD ? login({ teacher: 1 }) : send({ error: 'Wrong password' }, 401);
+    if (a === 'teacherLogin') return String(b.password || '').replace(/\s/g, '') === '92295011' ? login({ teacher: 1 }) : send({ error: 'Wrong password' }, 401);
     if (a === 'studentLogin') {
       const [x] = await sql`select id from students where class_id=${b.class_id} and lower(replace(last||first,' ',''))=lower(${String(b.name || '').replace(/\s/g, '')})`;
       return x ? login({ student: x.id }) : send({ error: 'Name not found in this class. Check with your teacher.' }, 401);
