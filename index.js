@@ -62,6 +62,8 @@ function grade(pcm, text) {
 
 const handler = async (req, res) => {
   try {
+    const missing = ['DATABASE_URL', 'SESSION_SECRET'].filter(k => !process.env[k]);
+    if (missing.length) return res.status(500).json({ error: 'Setup incomplete. Add ' + missing.join(' and ') + ' in Vercel, then redeploy.' });
     await (ready ||= init().catch(e => { ready = null; throw e; }));
     const a = req.query.a, b = req.body || {}, s = session(req);
     const send = (d, c = 200) => res.status(c).json(d);
